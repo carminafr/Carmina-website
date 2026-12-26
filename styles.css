@@ -1,117 +1,300 @@
-body {
-  background: #f2f1f0;
-  font-family: "Lato", sans-serif;
-  color: #222;
-  font-weight: 300;
+@font-face {
+  font-family: Fraunces;
+  src: url(fonts/fraunces-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-section {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 20px;
+:root {
+  --paper: #f7f3eb;
+  --cream: #fff7e6;
+  --ink: #2d2924;
+  --muted: #685f56;
+  --accent: #8d482c;
+  --rule: 1px solid #30221140;
+  --hairline: 1px solid #fff7e688;
+  --serif: Fraunces, Georgia, serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --label: 400 clamp(14px, 1.15vw, 18px)/1.4 var(--sans);
+  --small: 400 clamp(13px, 1vw, 16px)/1.45 var(--sans);
+  --display: clamp(44px, 5.6vw, 96px);
+  --subhead: clamp(30px, 3vw, 50px);
+  --title: clamp(22px, 1.9vw, 32px);
+  --body: clamp(17px, 1.34vw, 22px);
+  --edge: clamp(16px, 2.4vw, 54px);
+  --gutter: max(7vw, (100vw - 1400px) / 2);
+  --section-space: clamp(64px, 8vw, 144px);
+  --row-space: clamp(20px, 2vw, 36px);
+  --gap: 16px;
+  --radius: clamp(14px, 1.4vw, 20px);
+  --control: 44px;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 20px;
+/* Shared type, layout and controls */
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, ul, p { margin: 0 }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans) }
+h1, h2, h3, .roles, .work li a {
+  font-family: var(--serif);
+  font-weight: 360;
+  font-variation-settings: "SOFT" 45;
+  line-height: 1;
+  letter-spacing: -.035em;
 }
-
-nav {
+h2 { font-size: var(--display) }
+h3 { font-size: var(--subhead) }
+a { color: inherit; text-decoration: none; text-underline-offset: .22em }
+button { appearance: none; background: transparent; color: inherit; font: inherit; padding: 0; border: none; cursor: pointer }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+img { display: block; width: 100%; height: auto }
+.wrap { margin-inline: var(--gutter) }
+.columns { display: grid; grid-template-columns: 34% 1fr; gap: 5% }
+.icon {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.circle {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  border: var(--hairline);
+  border-radius: 50%;
+}
+.circle:hover, a:hover .circle { background: var(--cream); color: var(--ink) }
+header, header nav, footer, .banner .frame, .profile,
+.controls, .scroll, .contact-link, footer a, .work nav {
   display: flex;
   align-items: center;
-  font-size: 18px;
-  font-weight: 400;
+  gap: var(--gap);
 }
+header { justify-content: end }
+footer, .banner .frame, .profile { justify-content: space-between }
+header nav, .work nav, .contact-link { font: var(--label) }
+header nav, .work nav { gap: clamp(24px, 3.3vw, 64px) }
+footer, .controls, .scroll, small { font: var(--small) }
+header nav a, footer a { padding-block: 12px }
+header nav a:hover, footer a:hover, .contact-link:hover { text-decoration: underline }
 
-header a:not(.active) {
-  text-decoration: none;
-  font-weight: 300;
+/* Framed photographs */
+.cover, .banner {
+  position: relative;
+  background-color: #39302e;
+  color: var(--cream);
+  padding: var(--edge);
 }
-
-nav a:not(:last-child) {
-  margin-right: 20px;
+.frame {
+  position: relative;
+  z-index: 1;
+  padding: var(--edge);
+  border: var(--hairline);
+  border-radius: var(--radius);
 }
-
-nav .fa-linkedin-in {
-  margin-top: 1px;
-  margin-left: 24px;
+.cover { height: 100vh; height: 100svh; min-height: 510px }
+.landscape, .cover::after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
 }
+.landscape[data-photo]:not([data-photo="dusk"]) { filter: brightness(.68) }
+.landscape[data-photo="mirror"] { object-position: 30% center }
+.cover::after {
+  content: "";
+  background: linear-gradient(#20181a8c, #20151c47 40%, #140e167d);
+}
+.cover .frame {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  height: 100%;
+}
+header, .intro { grid-column: 1/-1 }
+.intro { position: relative; width: min(64%, 104vh); justify-self: center }
+h1 { font-size: min(10vw, 16.5vh); line-height: .92; font-weight: 330; letter-spacing: -.018em }
+h1 span { display: block }
+h1 span:last-child { text-align: right }
+.roles {
+  position: absolute;
+  left: 1%;
+  bottom: 4%;
+  font-size: min(2.2vw, 3.7vh);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+.scroll { justify-self: start }
+.expand:disabled, .expand:disabled ~ * { display: none }
+.controls { font-variant-numeric: tabular-nums; letter-spacing: .08em }
+.banner {
+  background-image: linear-gradient(#141d2866, #19161299), url(images/birds.webp);
+  background-size: cover;
+  background-position: center 58%;
+}
+.banner .frame {
+  min-height: clamp(230px, 21vw, 430px);
+  padding-inline: calc(var(--gutter) - var(--edge));
+  align-items: end;
+}
+#contact {
+  background-image: linear-gradient(#16130b66, #15110ba6), url(images/trail.webp);
+  background-position: center 64%;
+}
+#contact .frame { align-items: center }
+footer { padding-block: var(--row-space) }
+.credit { color: var(--muted) }
+.credit::before { content: "·"; margin-inline: 8px }
+footer a { gap: 8px }
 
-@media only screen and (max-width: 680px) {
-  header {
-    flex-wrap: wrap;
+/* Biography and publications share a column grid */
+.about { padding-block: var(--section-space) }
+.profile { flex-direction: column; justify-content: start; align-items: start; gap: var(--row-space) }
+.portrait {
+  width: min(75%, 270px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.portrait img {
+  width: 110%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 29%;
+}
+.bio { font-size: var(--body); line-height: 1.55 }
+.bio p + p { margin-top: 1em }
+.bio a { text-decoration: underline; text-decoration-thickness: 1px }
+.bio a:hover, .work li a:hover { color: var(--accent) }
+.work .wrap { padding-bottom: var(--section-space) }
+.work nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: var(--gap);
+  background: var(--paper);
+  flex-wrap: wrap;
+}
+.work button { min-height: var(--control); color: var(--muted) }
+.work button:hover { color: var(--accent) }
+.work [aria-pressed=true] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .5em;
+}
+.work section:not([hidden]) ~ section { border-top: 1px solid currentColor }
+.work h3 { padding-top: var(--row-space) }
+.work ul { list-style: none; padding: 0 }
+.work li + li { border-top: var(--rule) }
+.work li a {
+  display: block;
+  position: relative;
+  font-size: var(--title);
+  line-height: 1.22;
+  letter-spacing: -.02em;
+  padding: var(--row-space) var(--control) var(--row-space) 0;
+  scroll-margin-top: 96px;
+}
+.work li .icon { position: absolute; top: calc(var(--row-space) + .12em); right: 0 }
+small { display: block; margin-top: 10px; color: var(--muted); letter-spacing: normal }
+
+/* Gallery */
+dialog {
+  background: #171613;
+  color: var(--cream);
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  padding: var(--edge);
+}
+dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: var(--gap) }
+body:has(dialog[open]) { overflow: hidden }
+.close { justify-self: end }
+dialog .controls { justify-self: center }
+dialog img { height: 100%; object-fit: contain; min-height: 0; min-width: 0 }
+
+@media (max-aspect-ratio: 1/1), (max-width: 680px) {
+  .intro { width: 76% }
+  h1 { font-size: min(12.5vw, 14vh); line-height: .96 }
+  .roles { position: static; margin: 4vw 0 0 1%; font-size: clamp(18px, 4vw, 32px) }
+  .roles br { display: none }
+}
+@media (max-width: 760px) {
+  :root {
+    --gap: 10px;
+    --gutter: max(6vw, 32px);
+    --display: clamp(36px, 10.8vw, 62px);
+    --control: 40px;
+  }
+  header { justify-content: center }
+  header nav { gap: clamp(24px, 8vw, 44px) }
+  .columns { grid-template-columns: 1fr; gap: 0 }
+  .about { gap: 28px }
+  .profile { flex-direction: row; align-items: center; justify-content: space-between }
+  .portrait { width: min(30%, 135px) }
+  .banner .frame { min-height: 226px }
+  #contact .frame { flex-direction: column; align-items: start; justify-content: center; gap: 24px }
+  .work nav { justify-content: space-between; gap: 0 8px; font: var(--small) }
+  .work h3 { padding-top: 32px }
+  .work li a { padding-right: 32px }
+}
+@media (max-width: 620px) {
+  .scroll-label { display: none }
+  .credit { display: block }
+  .credit::before { content: none }
+}
+@media (max-width: 760px), (max-width: 960px) and (orientation: portrait), (max-width: 960px) and (max-height: 500px) {
+  header { justify-content: start }
+  header nav { gap: clamp(16px, 6vw, 40px) }
+  .expand {
+    position: absolute;
+    top: var(--edge);
+    right: var(--edge);
+    border: 0;
+    width: 44px;
+    height: 44px;
   }
 }
-
-a {
-  color: #000;
+@media (max-width: 760px) and (orientation: portrait) {
+  .cover { --control: 44px }
+  .landscape:not([data-photo]), .landscape[data-photo="dusk"] { object-position: 92% center }
+  .cover::after { background: linear-gradient(#1b181c99, #301c234d 46%, #18121b9c) }
+  .cover .frame { grid-template-columns: 1fr; padding-block: 20px 24px }
+  .expand { top: 20px }
+  .intro { width: 100%; text-align: center; margin-bottom: 9svh }
+  h1 { font-size: min(14.5vw, 12svh); line-height: .94; letter-spacing: -.034em }
+  h1 span:last-child { text-align: center }
+  .roles { margin: clamp(16px, 5vw, 28px) 0 0; font-size: clamp(16px, 4.7vw, 26px) }
+  .scroll { position: absolute; justify-self: center; bottom: 19% }
+  .scroll-label { display: none }
+  .scroll .circle { border: none }
+  .cover .controls { justify-content: space-between }
 }
-
-h1,
-h2,
-h3 {
-  font-family: "Cormorant Garamond", serif;
+@media (max-width: 360px) {
+  .work nav { font-size: 12px }
+  .controls, footer { font-size: 12px }
+  .portrait { width: 26% }
 }
-
-h2 {
-  font-size: 42px;
+@media (max-height: 500px) and (orientation: landscape) {
+  .cover { min-height: 320px }
+  h1 { font-size: min(12vw, 16.5vh); line-height: .9 }
+  .intro { width: min(82%, 106vh) }
+  .roles { position: absolute; font-size: min(3vw, 4vh); margin: 0 }
+  .roles br { display: initial }
 }
-
-@media only screen and (max-width: 680px) {
-  h2 {
-    font-size: 40px;
-  }
-}
-
-h3 {
-  font-size: 32px;
-}
-
-p {
-  margin-left: 0;
-  margin-top: 0;
-  line-height: 1.6em;
-}
-
-li {
-  margin-bottom: 12px;
-}
-
-.split {
-  display: flex;
-}
-
-.split-left {
-  flex-basis: 50%;
-  margin-right: 25px;
-}
-
-.split-right {
-  flex-basis: 50%;
-  display: flex;
-  justify-content: center;
-}
-
-@media only screen and (max-width: 680px) {
-  .split {
-    flex-wrap: wrap;
-  }
-
-  .split-left,
-  .split-right {
-    flex-basis: 100%;
-  }
-}
-
-.headshot {
-  max-width: 300px;
-}
-
-.center {
-  text-align: center;
-}
-
-.fa-linkedin-in.large {
-  font-size: 28px;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .circle { transition: background-color .2s, color .2s }
+  .work li .icon { transition: transform .2s }
+  .work li a:hover .icon { transform: translate(2px, -2px) }
 }

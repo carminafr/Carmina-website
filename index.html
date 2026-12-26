@@ -1,48 +1,265 @@
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-  <link rel="stylesheet" href="styles.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Lato:wght@300;400&display=swap"
-    rel="stylesheet" />
-  <script src="https://kit.fontawesome.com/8e61942ff5.js" crossorigin="anonymous"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <title>Carmina Ravanera &mdash; Writer, researcher, and editor</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carmina Ravanera — Writer, researcher, and editor</title>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script defer src="site.js?v=4"></script>
 </head>
-
 <body>
-  <section>
-    <header>
-      <a href="./index.html">
-        <h1>Carmina Ravanera</h1>
-      </a>
-      <nav>
-        <a href="./index.html" class="active">About</a>
-        <a href="./work.html">Work</a>
-        <a href="./contact.html">Contact</a>
-        <a href="https://www.linkedin.com/in/cravanera/"><i class="fab fa-linkedin-in"></i></a>
-      </nav>
-    </header>
-  </section>
-  <section class="split">
-    <div class="split-left">
-      <div>
-        <p>
-         I am a writer, researcher, and editor. My work has appeared in <i>Grain</i>, <i>Room</i>, <i>The Fiddlehead</i>, <i>Policy Options</i>, <i>Corporate Knights</i>, <i>Rotman Management</i>, and several other publications. I have a breadth of experience in communications and effective knowledge mobilization. 
-         </p>
-         <p>
-I am currently a Senior Research Associate at the University of the Toronto, where I  co-authored the COVID-19 policy plan <i><a href="https://static1.squarespace.com/static/5f0cd2090f50a31a91b37ff7/t/5f205a15b1b7191d12282bf5/1595955746613/Feminist+Economy+Recovery+Plan+for+Canada.pdf">A Feminist Economic Recovery Plan for Canada: Making the Economy Work for Everyone</i></a>. I am also the co-host and producer of the podcast <i><a href="https://busted.transistor.fm/episodes">Busted</i></a>, which debunks myths that hamper the progress of equality. I  earned an MSc from the London School of Economics and an honours BA from McGill University.
-        </p>
+  <!-- Lucide 1.8.0. License notices below. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="lucide-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="lucide-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="lucide-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="lucide-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </svg>
+  <main id="top">
+    <section class="cover" aria-label="Introduction">
+      <img class="landscape" src="images/dusk.webp" alt="Peach light over mountains and water at dusk" fetchpriority="high">
+      <div class="frame">
+        <header>
+          <nav aria-label="Main">
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
+        <div class="intro">
+          <h1><span>Carmina</span> <span>Ravanera</span></h1>
+          <p class="roles">Writer,<br> researcher,<br> &amp; editor</p>
+        </div>
+        <a class="scroll" href="#about" aria-label="Scroll to About"><span class="circle"><svg class="icon" aria-hidden="true"><use href="#lucide-arrow-down"/></svg></span> <span class="scroll-label">Scroll to explore</span></a>
+        <div class="controls">
+          <button class="circle expand" aria-label="Open photo gallery" aria-haspopup="dialog" title="Open photo gallery" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#lucide-maximize"/></svg>
+          </button>
+          <button class="circle" data-step="-1" aria-label="Previous photograph"><svg class="icon" aria-hidden="true"><use href="#lucide-arrow-left"/></svg></button>
+          <span aria-live="polite">01 / 07</span>
+          <button class="circle" data-step="1" aria-label="Next photograph"><svg class="icon" aria-hidden="true"><use href="#lucide-arrow-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="about wrap columns" aria-labelledby="about-title">
+      <div class="profile">
+        <h2 id="about-title">About me</h2>
+        <div class="portrait">
+          <img src="images/carmina-portrait.jpg" alt="Carmina Ravanera" width="1040" height="1560" loading="lazy">
+        </div>
+      </div>
+      <div class="bio">
+        <p>I am a writer, researcher, and editor. My work has appeared in <i>Grain</i>, <i>Room</i>, <i>The Fiddlehead</i>, <i>Policy Options</i>, <i>Corporate Knights</i>, <i>Rotman Management</i>, and several other publications. I have a breadth of experience in communications and effective knowledge mobilization.</p>
+        <p>I am currently a Senior Research Associate at the University of Toronto, where I co-authored the COVID-19 policy plan <i><a href="https://static1.squarespace.com/static/5f0cd2090f50a31a91b37ff7/t/5f205a15b1b7191d12282bf5/1595955746613/Feminist+Economy+Recovery+Plan+for+Canada.pdf">A Feminist Economic Recovery Plan for Canada: Making the Economy Work for Everyone</a></i>.</p>
+        <p>I am also the co-host and producer of the podcast <i><a href="https://busted.transistor.fm/episodes">Busted</a></i>, which debunks myths that hamper the progress of equality. I earned an MSc from the London School of Economics and an honours BA from McGill University.</p>
+      </div>
+    </section>
 
-        </p>
+    <section id="work" class="work" aria-labelledby="work-title">
+      <div class="banner">
+        <div class="frame">
+          <h2 id="work-title">Selected publications</h2>
+        </div>
       </div>
-    </div>
-    <div class="split-right">
-      <div>
-        <img src="./images/headshot.jpg" class="headshot" />
+      <div class="wrap">
+        <nav aria-label="Filter publications" hidden>
+          <button aria-pressed="true">All</button>
+          <button aria-pressed="false">Essays</button>
+          <button aria-pressed="false">Short fiction</button>
+          <button aria-pressed="false">Research reports</button>
+        </nav>
+        <section class="columns">
+          <h3>Essays</h3>
+          <ul>
+            <li>
+              <a href="https://policyoptions.irpp.org/magazines/october-2023/ai-bias-accountability/">
+                AI bias must move to accountability to address inequity
+                <small><i>Policy Options</i>, 2023</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.thestar.com/opinion/contributors/when-it-comes-to-inequality-remote-work-is-a-double-edged-sword-especially-for-women/article_470561ab-d26d-5231-8e40-6b79dbe34a76.html">
+                When it comes to inequality, remote work is a double-edged sword — especially for women
+                <small><i>Toronto Star</i>, 2022</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://policyoptions.irpp.org/magazines/june-2022/caring-for-care-workers/">
+                Taking care of the care workers
+                <small><i>Policy Options</i>, 2022</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.kcl.ac.uk/giwl/assets/essays-on-equality-2021.pdf">
+                Advancing a feminist Covid recovery: reflections from Canada
+                <small><i>Essays on Equality</i>, 2021</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://ceric.ca/2021/01/equitable-affordable-child-care-key-to-she-cession-recovery/">
+                Equitable, affordable child care key to 'she-cession' recovery
+                <small><i>Careering</i>, 2021</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://policyoptions.irpp.org/magazines/september-2020/canadas-economic-stability-hinges-on-an-equitable-recovery-for-women/">
+                Canada’s economic stability hinges on an equitable recovery for women
+                <small><i>Policy Options</i>, 2020</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.corporateknights.com/leadership/cant-build-back-better-without-economic-justice-racialized-women/">
+                We can’t build back better without economic justice for racialized women
+                <small><i>Corporate Knights</i>, 2020</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section class="columns">
+          <h3>Short fiction</h3>
+          <ul>
+            <li>
+              <a href="https://grainmagazine.ca/shop-and-support/buy-back-issues">
+                GirlsGo!
+                <small><i>Grain</i>, volume 52.2, 2025 (print)</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://thefiddlehead.ca/issue/290">
+                Beach Day
+                <small><i>The Fiddlehead</i>, No. 290, 2022 (print)</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://roommagazine.com/letter-from-the-editor-issue-43-2-devour/">
+                Opening
+                <small><i>Room Magazine</i>, issue 43.2, 2020 (print)</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <section class="columns">
+          <h3>Research reports</h3>
+          <ul>
+            <li>
+              <a href="https://www.gendereconomy.org/the-future-of-work/">
+                The Future of Work: Will Remote Work Help or Hinder the Pursuit of Equality?
+                <small>Institute for Gender and the Economy, 2022</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.rotman.utoronto.ca/faculty-and-research/research-centres/gender-economy/insights/reports/2023/care-work-in-the-recovery-economy/">
+                Care Work in the Recovery Economy: Towards a Caring Economy
+                <small>Institute for Gender and the Economy, 2022</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.feministrecovery.ca">
+                A Feminist Economic Recovery Plan: Making the Economy Work for Everyone
+                <small>2020</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.gendereconomy.org/equitable-gig-economy/">
+                Towards a more equitable gig economy
+                <small>Institute for Gender and the Economy, 2019</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.gendereconomy.org/anti-sexual-harassment-training-does-it-work/">
+                Anti-sexual harassment training: Does it work?
+                <small>Institute for Gender and the Economy, 2019</small>
+                <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg>
+              </a>
+            </li>
+          </ul>
+        </section>
       </div>
+    </section>
+
+    <section id="contact" class="banner" aria-labelledby="contact-title">
+      <div class="frame">
+        <h2 id="contact-title">Get in touch</h2>
+        <a class="contact-link" href="https://www.linkedin.com/in/cravanera/">
+          Connect on LinkedIn <span class="circle"><svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up-right"/></svg></span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <dialog aria-label="Photo gallery">
+    <button class="circle close" aria-label="Close gallery"><svg class="icon" aria-hidden="true"><use href="#lucide-x"/></svg></button>
+    <img alt="">
+    <div class="controls">
+      <button class="circle" data-step="-1" aria-label="Previous photograph"><svg class="icon" aria-hidden="true"><use href="#lucide-arrow-left"/></svg></button>
+      <span aria-live="polite">01 / 07</span>
+      <button class="circle" data-step="1" aria-label="Next photograph"><svg class="icon" aria-hidden="true"><use href="#lucide-arrow-right"/></svg></button>
     </div>
-  </section>
+  </dialog>
+  <footer class="wrap">
+    <p>© Carmina Ravanera <span class="credit">Photographs by me</span></p>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#lucide-arrow-up"/></svg></a>
+  </footer>
+  <!-- Lucide icon licenses
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+arrow-down, arrow-up, arrow-left, arrow-right, arrow-up-right, maximize, x
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
 </body>
-
 </html>
